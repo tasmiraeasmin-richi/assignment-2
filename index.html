@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CocktailDB - Drink Explorer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-8 col-md-7 p-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <h2 class="mb-0">Drink Explorer</h2>
+                    <span id="viewBadge" class="badge bg-secondary d-none">Search Results</span>
+                </div>
+                <div class="input-group mb-4">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search for a drink...">
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                </div>
+                <div id="drinksContainer" class="row g-3"></div>
+                <div id="loadMoreWrap" class="text-center mt-4 d-none">
+                    <button id="loadMoreBtn" class="btn btn-outline-primary px-5">Load More Drinks</button>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-5 p-4 side-panel">
+                <div class="group-header">
+                    <h4 class="mb-1">Drink Cart</h4>
+                    <p class="text-muted mb-2">Select your favorite drinks</p>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small text-muted">Progress</span>
+                        <span class="small fw-bold"><span id="drinkCount">0</span> / 7</span>
+                    </div>
+                    <div class="progress mb-3" style="height:6px;">
+                        <div id="groupProgress" class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                </div>
+                <ul id="groupList" class="list-group"></ul>
+                <div id="emptyGroupMsg" class="text-center py-5">
+                    <div class="text-muted">
+                        <svg width="48" height="48" fill="currentColor" class="mb-2 opacity-50" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+                        <p class="mb-0 small">No drinks added yet.</p>
+                        <p class="small">Click "Add to Group" on a drink to start.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Drink Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
